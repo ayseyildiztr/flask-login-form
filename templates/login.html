@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11142b">
+    <title>Luna — Giriş Yap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="login-card" aria-labelledby="login-title">
+            <aside class="welcome-panel">
+                <a class="brand" href="/" aria-label="Luna ana sayfa">
+                    <span class="brand-mark" aria-hidden="true">L</span>
+                    <span>Luna</span>
+                </a>
+                <div class="welcome-copy">
+                    <p class="eyebrow">Daha fazlası için</p>
+                    <h2>İyi hissettiren bir başlangıç.</h2>
+                    <p class="welcome-description">Kişisel alanınıza dönün, kaldığınız yerden devam edin.</p>
+                </div>
+                <div class="orbit-art" aria-hidden="true">
+                    <span class="orbit orbit-one"></span>
+                    <span class="orbit orbit-two"></span>
+                    <span class="orbit orbit-three"></span>
+                    <span class="orbit-core">✦</span>
+                    <span class="spark spark-one">✦</span>
+                    <span class="spark spark-two">✧</span>
+                    <span class="spark spark-three">·</span>
+                </div>
+                <p class="panel-note"><span class="note-dot"></span> Kendin için güzel bir alan</p>
+            </aside>
+
+            <div class="form-panel">
+                <div class="mobile-brand brand" aria-label="Luna">
+                    <span class="brand-mark" aria-hidden="true">L</span>
+                    <span>Luna</span>
+                </div>
+                <header class="card-header">
+                    <p class="eyebrow">Tekrar hoş geldiniz</p>
+                    <h1 id="login-title">Hesabınıza giriş yapın</h1>
+                    <p class="form-intro">Devam etmek için bilgilerinizi girin.</p>
+                </header>
+
+                {% if message %}
+                <div class="alert {{ message_type }}" role="status">{{ message }}</div>
+                {% endif %}
+
+                <form method="POST" class="login-form">
+                    <div class="field">
+                        <label for="email">E-posta adresi</label>
+                        <input id="email" name="email" type="email" placeholder="ornek@mail.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="password">Şifre</label>
+                            <a href="#" class="forgot-link">Şifremi unuttum?</a>
+                        </div>
+                        <input id="password" name="password" type="password" placeholder="Şifrenizi girin" autocomplete="current-password" required>
+                    </div>
+
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        <span>Beni hatırla</span>
+                    </label>
+
+                    <button type="submit" class="submit-button">Giriş Yap <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="signup">Henüz hesabınız yok mu? <a href="#">Kayıt olun</a></p>
+                <p class="demo-note">Güvenli ve size özel bir deneyim.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
